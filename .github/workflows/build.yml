@@ -1,0 +1,49 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.8.0
+
+      - name: Build mod
+        run: gradle build --no-daemon
+
+      - name: Upload mod jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunkrise-jar
+          path: build/libs/*.jar
+
+      - name: Generate Minecraft sources (for developer)
+        continue-on-error: true
+        run: gradle genSources --no-daemon
+
+      - name: Extract render classes
+        continue-on-error: true
+        run: |
+          mkdir -p extracted
+          JAR=$(find ~/.gradle . -name '*sources.jar' -path '*inecraft*' ! -path './build/*' 2>/dev/null | head -n 1)
+          echo "Sources jar: $JAR"
+          unzip -o "$JAR" 'net/minecraft/client/renderer/chunk/*' 'net/minecraft/client/renderer/LevelRenderer.java' -d extracted || true
+          find extracted -type f | head -n 100
+
+      - name: Upload extracted sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: minecraft-render-sources
+          path: extracted
+          if-no-files-found: warn
