@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "chunkrise",
+  "version": "${version}",
+  "name": "Chunk Rise",
+  "description": "Chunks smoothly rise from below when they appear.",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["chunkrise.ChunkRiseClient"]
+  },
+  "mixins": ["chunkrise.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
