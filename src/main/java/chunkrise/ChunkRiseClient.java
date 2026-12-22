@@ -1,6 +1,7 @@
 package chunkrise;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -9,6 +10,7 @@ public class ChunkRiseClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Chunk Rise loaded (alpha, animation hook not added yet)");
+        boolean sodium = FabricLoader.getInstance().isModLoaded("sodium");
+        LOGGER.info("ChunkRise 0.2.0-alpha loaded. Sodium present: {}", sodium);
     }
 }
