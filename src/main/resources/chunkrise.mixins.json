@@ -2,8 +2,10 @@
   "required": true,
   "package": "chunkrise.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": [],
+  "client": [
+    "LevelRendererMixin"
+  ],
   "injectors": {
-    "defaultRequire": 0
+    "defaultRequire": 1
   }
 }
