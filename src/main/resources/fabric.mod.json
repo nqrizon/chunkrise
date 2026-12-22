@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "chunkrise",
+  "id": "zzchunkrise",
   "version": "${version}",
   "name": "Chunk Rise",
   "description": "Chunks smoothly rise from below when they appear.",
